@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{% if mode=="new" %}Shto Produkt{% else %}Edito Produkt{% endif %}</h2>
+  <div class="pill">Kodi: {{ code }}</div>
+  <form method="post" enctype="multipart/form-data" style="margin-top:12px;">
+    <div class="grid">
+      <div class="col6">
+        <label>Tipi</label>
+        <select name="type">
+          {% set t = (p['type'] if p else 'Unazë') %}
+          {% for opt in ['Unazë','Varëse','Vathë','Byzylyk','Medalion','Tjetër'] %}
+            <option value="{{ opt }}" {% if t==opt %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col6">
+        <label>Emri</label>
+        <input name="name" value="{{ p['name'] if p else '' }}" placeholder="p.sh. Unazë Diamanti 1ct">
+      </div>
+
+      <div class="col6">
+        <label>Pesha flori (g)</label>
+        <input name="gold_weight_g" value="{{ p['gold_weight_g'] if p else 0 }}" inputmode="decimal">
+      </div>
+      <div class="col6">
+        <label>Karat flori</label>
+        {% set k = (p['gold_karat'] if p else 18) %}
+        <select name="gold_karat">
+          <option value="18" {% if k==18 %}selected{% endif %}>18kt</option>
+          <option value="14" {% if k==14 %}selected{% endif %}>14kt</option>
+        </select>
+      </div>
+
+      <div class="col6">
+        <label>Diamant ct</label>
+        <input name="diamond_ct" value="{{ p['diamond_ct'] if p else 0 }}" inputmode="decimal">
+      </div>
+      <div class="col6">
+        <label>Kosto diamanti (€)</label>
+        <input name="diamond_cost_eur" value="{{ p['diamond_cost_eur'] if p else 0 }}" inputmode="decimal">
+      </div>
+
+      <div class="col6">
+        <label>Ngjyra (Color)</label>
+        <input name="diamond_color" value="{{ p['diamond_color'] if p else '' }}" placeholder="p.sh. D, E, F...">
+      </div>
+      <div class="col6">
+        <label>Pastërtia (Clarity)</label>
+        <input name="diamond_clarity" value="{{ p['diamond_clarity'] if p else '' }}" placeholder="p.sh. VS1, VVS2...">
+      </div>
+
+      <div class="col6">
+        <label>Kosto punimi (€)</label>
+        <input name="labor_cost_eur" value="{{ p['labor_cost_eur'] if p else 0 }}" inputmode="decimal">
+      </div>
+
+      <div class="col6">
+        <label>Foto (PNG/JPG/WEBP)</label>
+        <input type="file" name="photo" accept="image/png,image/jpeg,image/webp">
+      </div>
+
+      <div class="col12">
+        <label>Shënime</label>
+        <textarea name="notes" rows="3" placeholder="Detaje...">{{ p['notes'] if p else '' }}</textarea>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn primary" type="submit">Ruaj</button>
+      <a class="btn" href="{{ url_for('products') }}">Anulo</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

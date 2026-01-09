@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+  <div class="card col6">
+    <h3>Gold (XAU/EUR)</h3>
+    <div class="price">{{ xau }}</div>
+    <div class="muted">Për ounce. Update: {{ updated or "—" }}</div>
+    <div style="margin-top:12px;">
+      <a class="btn primary" href="{{ url_for('update_rate') }}">Përditëso Gold LIVE</a>
+      <a class="btn" href="{{ url_for('settings_page') }}">Vendos manual</a>
+    </div>
+  </div>
+  <div class="card col6">
+    <h3>Shpejt</h3>
+    <div class="pill">Marzh default: {{ margin }}%</div>
+    <div class="pill">Produkte: {{ count }}</div>
+    <div class="pill">Public costs: {{ "Po" if show_costs_public=="1" else "Jo" }}</div>
+    <div style="margin-top:12px;">
+      <a class="btn primary" href="{{ url_for('product_new') }}">+ Shto Produkt</a>
+      <a class="btn" href="{{ url_for('products') }}">Shiko Produktet</a>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h3>Si përdoret (30 sek)</h3>
+  <ol class="muted">
+    <li>Settings: vendos Gold XAU/EUR (ose lidhe me GoldAPI key).</li>
+    <li>Shto produkt → ngarko foto → ruaj.</li>
+    <li>Te skeda e produktit del QR → skano me kamerë → hapet skeda publike.</li>
+  </ol>
+</div>
+{% endblock %}

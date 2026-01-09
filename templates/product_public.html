@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p['name'] }} – {{ app_name }}</title>
+  <style>
+    body{font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial; margin:0; background:#0b0f14; color:#e7edf5;}
+    .wrap{max-width:860px; margin:0 auto; padding:16px;}
+    .card{background:#111827; border:1px solid #1f2a37; border-radius:16px; padding:14px; margin:12px 0;}
+    .muted{color:#94a3b8;}
+    .price{font-size:30px; font-weight:900;}
+    .pill{display:inline-block; padding:4px 10px; border-radius:999px; border:1px solid #334155; color:#cbd5e1; font-size:12px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="pill">{{ p['code'] }}</div>
+      <h1 style="margin:10px 0 6px;">{{ p['name'] }}</h1>
+      <div class="muted">{{ p['type'] }} • {{ p['gold_karat'] }}kt • {{ p['gold_weight_g'] }}g • {{ p['diamond_ct'] }}ct</div>
+      <div style="margin-top:14px;">
+        <div class="muted">Çmim shitje (sugjeruar)</div>
+        <div class="price">{{ "%.2f"|format(prices.sale_price) }} €</div>
+      </div>
+      {% if show_costs %}
+        <div class="card" style="margin-top:14px;">
+          <div class="muted">Kosto totale</div>
+          <div class="price">{{ "%.2f"|format(prices.total_cost) }} €</div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3>Foto</h3>
+      {% if p['photo_filename'] %}
+        <img src="/uploads/{{ p['photo_filename'] }}" style="max-width:100%; border-radius:14px; border:1px solid #1f2a37;">
+      {% else %}
+        <div class="muted">S’ka foto.</div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="muted">Color</div><strong>{{ p['diamond_color'] or "—" }}</strong><br>
+      <div class="muted">Clarity</div><strong>{{ p['diamond_clarity'] or "—" }}</strong><br>
+      <div class="muted">Shënime</div><strong>{{ p['notes'] or "—" }}</strong>
+    </div>
+
+    <div class="muted" style="padding:18px 0;">© Argjendari Enklev</div>
+  </div>
+</body>
+</html>

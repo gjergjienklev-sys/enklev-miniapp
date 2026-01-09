@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+    <h2>Produkte</h2>
+    <a class="btn primary" href="{{ url_for('product_new') }}">+ Shto Produkt</a>
+  </div>
+  <form method="get" style="margin:10px 0;">
+    <input name="q" value="{{ q }}" placeholder="Kërko: kod, emër, tip... (p.sh. ENK-PR-00001)" />
+  </form>
+  <table>
+    <thead>
+      <tr><th>Kodi</th><th>Tipi</th><th>Emri</th><th>Update</th></tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td><a href="{{ url_for('product_view', code=r['code']) }}">{{ r['code'] }}</a></td>
+          <td>{{ r['type'] }}</td>
+          <td>{{ r['name'] }}</td>
+          <td class="muted">{{ r['updated_at'] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

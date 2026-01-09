@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+  <div class="card col6">
+    <div class="pill">{{ p['code'] }}</div>
+    <h2 style="margin:10px 0 6px;">{{ p['name'] }}</h2>
+    <div class="muted">{{ p['type'] }} • {{ p['gold_karat'] }}kt • {{ p['gold_weight_g'] }}g • {{ p['diamond_ct'] }}ct</div>
+
+    <div style="margin-top:14px;">
+      <div class="muted">Kosto flori</div>
+      <div class="price">{{ "%.2f"|format(prices.gold_cost) }} €</div>
+      <div class="muted">Kosto totale</div>
+      <div class="price">{{ "%.2f"|format(prices.total_cost) }} €</div>
+      <div class="muted">Çmim shitje ({{ "%.0f"|format(prices.margin) }}%)</div>
+      <div class="price">{{ "%.2f"|format(prices.sale_price) }} €</div>
+      {% if prices.xau_eur_oz <= 0 %}
+        <div class="flash err">⚠️ Gold XAU/EUR s’është vendosur. Shko te Settings.</div>
+      {% endif %}
+    </div>
+
+    <div style="margin-top:12px;">
+      <a class="btn" href="{{ url_for('product_edit', code=p['code']) }}">Edito</a>
+      <a class="btn" href="{{ url_for('products') }}">Mbrapa</a>
+    </div>
+  </div>
+
+  <div class="card col6">
+    <h3>QR për skedën</h3>
+    <img src="{{ qr_url }}" alt="QR" style="border-radius:12px; background:#fff; padding:8px;">
+    <div class="muted" style="margin-top:8px;">Skanoni me kamerë: <a href="{{ qr_data }}">{{ qr_data }}</a></div>
+    <div style="margin-top:14px;">
+      <h3>Foto</h3>
+      {% if p['photo_filename'] %}
+        <img src="{{ url_for('uploads', filename=p['photo_filename']) }}" style="max-width:100%; border-radius:14px; border:1px solid #1f2a37;">
+      {% else %}
+        <div class="muted">S’ka foto ende.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Detaje</h3>
+  <div class="grid">
+    <div class="col6"><div class="muted">Diamant kosto</div><strong>{{ "%.2f"|format(p['diamond_cost_eur']) }} €</strong></div>
+    <div class="col6"><div class="muted">Punim</div><strong>{{ "%.2f"|format(p['labor_cost_eur']) }} €</strong></div>
+    <div class="col6"><div class="muted">Color</div><strong>{{ p['diamond_color'] or "—" }}</strong></div>
+    <div class="col6"><div class="muted">Clarity</div><strong>{{ p['diamond_clarity'] or "—" }}</strong></div>
+    <div class="col12"><div class="muted">Shënime</div><strong>{{ p['notes'] or "—" }}</strong></div>
+  </div>
+</div>
+{% endblock %}

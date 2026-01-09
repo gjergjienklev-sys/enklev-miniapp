@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Settings</h2>
+  <form method="post">
+    <div class="grid">
+      <div class="col6">
+        <label>Marzh default (%)</label>
+        <input name="margin_default_percent" value="{{ margin }}" inputmode="decimal">
+      </div>
+      <div class="col6">
+        <label>Gold XAU/EUR (€/oz)</label>
+        <input name="gold_xau_eur_per_oz" value="{{ xau }}" inputmode="decimal">
+        <div class="muted">Update: {{ updated or "—" }}</div>
+      </div>
+      <div class="col12">
+        <label><input type="checkbox" name="show_costs_public" {% if show_costs_public=="1" %}checked{% endif %}> Shfaq kostot në faqen publike (QR)</label>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn primary" type="submit">Ruaj</button>
+      <a class="btn" href="{{ url_for('dashboard') }}">Mbrapa</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
